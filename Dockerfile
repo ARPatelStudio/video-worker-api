@@ -1,11 +1,11 @@
-# ==============================
-# Base Image (Python 3.11 - Stable & Fast)
-# ==============================
+# syntax=docker/dockerfile:1
+
 FROM python:3.11-slim
 
-# ==============================
-# System Dependencies Install
-# ==============================
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    MALLOC_ARENA_MAX=2
+
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     ffmpeg \
@@ -13,32 +13,13 @@ RUN apt-get update && \
     libxext6 \
     && rm -rf /var/lib/apt/lists/*
 
-# ==============================
-# Set Working Directory
-# ==============================
 WORKDIR /app
 
-# ==============================
-# Copy requirements
-# ==============================
 COPY requirements.txt .
-
-# ==============================
-# Install Python Dependencies
-# ==============================
 RUN pip install --no-cache-dir -r requirements.txt
 
-# ==============================
-# Copy Project Files
-# ==============================
 COPY . .
 
-# ==============================
-# Expose Port
-# ==============================
 EXPOSE 10000
 
-# ==============================
-# Start FastAPI Server
-# ==============================
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
