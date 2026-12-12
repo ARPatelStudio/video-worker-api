@@ -1,8 +1,4 @@
-fastapi
-uvicorn[standard]
-python-multipart
-moviepy==1.0.3
-imageio
-imageio-ffmpeg
-pydantic
-Pillow==9.5.0
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+python-multipart>=0.0.12,<1.0.0
+pydantic>=2.9.0,<3.0.0
